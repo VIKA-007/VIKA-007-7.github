@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f4f4;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Галерея ---------- */
+.gallery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 960px;
+}
+
+.gallery__viewport {
+  overflow: hidden;
+  flex: 1;
+  border-radius: 6px;
+}
+
+.gallery__track {
+  display: flex;
+  list-style: none;
+  transition: transform 0.4s ease;
+  will-change: transform;
+}
+
+/* На десктопе — 3 изображения в кадре */
+.gallery__item {
+  flex: 0 0 33.3333%;
+  padding: 0 5px;
+}
+
+.gallery__item img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #8fb0d8;
+}
+
+/* ---------- Стрелки ---------- */
+.gallery__arrow {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 6px;
+  background: #7fa8d8;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.gallery__arrow:hover:not(:disabled) {
+  background: #5d8fc6;
+}
+
+.gallery__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Пейджер ---------- */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #444;
+}
+
+.pager__dots {
+  display: flex;
+  gap: 8px;
+}
+
+.pager__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid #4f7fb5;
+  background: #d9e6f5;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.pager__dot--active {
+  background: #4f7fb5;
+  transform: scale(1.15);
+}
+
+.pager__text {
+  white-space: nowrap;
+}
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 767px) {
+  /* На смартфоне — 1 изображение в кадре */
+  .gallery__item {
+    flex: 0 0 100%;
+  }
+
+  .gallery__item img {
+    height: 200px;
+  }
+
+  .gallery__arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
