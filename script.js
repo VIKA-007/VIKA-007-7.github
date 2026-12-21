@@ -1,96 +1,94 @@
-'use strict';
+(function () {
+  "use strict";
 
-window.addEventListener('DOMContentLoaded', function () {
-  const track = document.getElementById('track');
-  const prevBtn = document.getElementById('prev');
-  const nextBtn = document.getElementById('next');
-  const pager = document.getElementById('pager');
-  const slides = track.querySelectorAll('.slider__slide');
-  const totalSlides = slides.length;
+  var track = document.getElementById("track");
+  var viewport = document.getElementById("viewport");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var pager = document.getElementById("pager");
 
-  let currentPage = 0;
+  var totalImages = track.children.length;
+  var perView = 3;      // сколько изображений помещается в кадр
+  var page = 0;         // текущая страница (0-based)
 
-  // Сколько слайдов видно на экране: 3 на десктопе, 1 на смартфоне
-  function getVisibleCount() {
-    return window.matchMedia('(max-width: 600px)').matches ? 1 : 3;
+  // Определяем количество видимых изображений по ширине экрана
+  function calcPerView() {
+    var w = window.innerWidth;
+    perView = w < 768 ? 1 : 3;
   }
 
-  // Всего страниц = ceil(8 / visibleCount)
-  function getPageCount() {
-    return Math.ceil(totalSlides / getVisibleCount());
+  // Общее количество страниц
+  function totalPages() {
+    return Math.ceil(totalImages / perView);
   }
 
-  // Сдвиг трека: на сколько процентов сдвинуть
-  function updateTrack() {
-    const visible = getVisibleCount();
-    const offset = currentPage * visible * (100 / visible);
-    track.style.transform = 'translateX(-' + offset + '%)';
+  // Прокрутка трека к нужной странице
+  function goToPage(p) {
+    var pages = totalPages();
+    if (p < 0) { p = 0; }
+    if (p > pages - 1) { p = pages - 1; }
+    page = p;
+
+    // Смещение в процентах от ширины viewport:
+    // одна «единица» = 100 / perView процентов
+    var step = 100 / perView;
+    var offset = page * perView * step;
+    track.style.transform = "translateX(-" + offset + "%)";
+
+    updateArrows();
+    updatePager();
   }
 
-  // Построить пейджер (точки)
-  function buildPager() {
-    pager.innerHTML = '';
-    const pageCount = getPageCount();
-    for (let i = 0; i < pageCount; i++) {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'pager__dot';
-      dot.setAttribute('aria-label', 'Страница ' + (i + 1));
-      dot.addEventListener('click', function () {
-        currentPage = i;
-        update();
-      });
-      pager.appendChild(dot);
+  // Блокировка стрелок на краях
+  function updateArrows() {
+    var pages = totalPages();
+    prevBtn.disabled = page === 0;
+    nextBtn.disabled = page === pages - 1;
+  }
+
+  // Отрисовка пейджера: кружки + текст «страница X из Y»
+  function updatePager() {
+    var pages = totalPages();
+    var dotsHtml = "";
+    var i;
+    for (i = 0; i < pages; i += 1) {
+      dotsHtml += "<button type=\"button\" class=\"pager__dot" +
+        (i === page ? " pager__dot--active" : "") +
+        "\" data-page=\"" + i + "\" aria-label=\"Страница " + (i + 1) + "\"></button>";
     }
+    pager.innerHTML =
+      "<div class=\"pager__dots\">" + dotsHtml + "</div>" +
+      "<span class=\"pager__text\">Страница " + (page + 1) + " из " + pages + "</span>";
   }
 
-  // Обновить всё: трек, кнопки, точки
-  function update() {
-    const pageCount = getPageCount();
-
-    // Ограничиваем текущую страницу
-    if (currentPage < 0) { currentPage = 0; }
-    if (currentPage > pageCount - 1) { currentPage = pageCount - 1; }
-
-    updateTrack();
-
-    // Кнопки
-    prevBtn.disabled = currentPage === 0;
-    nextBtn.disabled = currentPage === pageCount - 1;
-
-    // Точки
-    const dots = pager.querySelectorAll('.pager__dot');
-    dots.forEach(function (dot, i) {
-      if (i === currentPage) {
-        dot.classList.add('pager__dot--active');
-      } else {
-        dot.classList.remove('pager__dot--active');
-      }
-    });
-  }
-
-  // Обработчики стрелок
-  prevBtn.addEventListener('click', function () {
-    if (currentPage > 0) {
-      currentPage--;
-      update();
+  // Делегирование клика по кружкам пейджера
+  pager.addEventListener("click", function (e) {
+    var target = e.target;
+    if (target.classList.contains("pager__dot")) {
+      goToPage(parseInt(target.getAttribute("data-page"), 10));
     }
   });
 
-  nextBtn.addEventListener('click', function () {
-    if (currentPage < getPageCount() - 1) {
-      currentPage++;
-      update();
-    }
+  prevBtn.addEventListener("click", function () {
+    goToPage(page - 1);
   });
 
-  // При изменении размера окна — пересобрать пейджер и пересчитать
-  window.addEventListener('resize', function () {
-    buildPager();
-    update();
+  nextBtn.addEventListener("click", function () {
+    goToPage(page + 1);
+  });
+
+  // Пересчёт при изменении размера окна
+  window.addEventListener("resize", function () {
+    var oldPerView = perView;
+    calcPerView();
+    if (oldPerView !== perView) {
+      // при смене раскладки возвращаемся на первую страницу,
+      // чтобы не выйти за пределы нового количества страниц
+      goToPage(0);
+    }
   });
 
   // Инициализация
-  buildPager();
-  update();
-});
+  calcPerView();
+  goToPage(0);
+}());
