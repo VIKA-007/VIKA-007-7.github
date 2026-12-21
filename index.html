@@ -4,122 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Галерея-слайдер</title>
-  <script src="script.js" defer></script>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-    }
-
-    .slider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .slider__arrow {
-      flex: 0 0 auto;
-      width: 50px;
-      height: 50px;
-      border: none;
-      background: #4a90d9;
-      color: #fff;
-      font-size: 24px;
-      cursor: pointer;
-      border-radius: 50%;
-    }
-
-    .slider__arrow:disabled {
-      background: #ccc;
-      cursor: default;
-    }
-
-    .slider__viewport {
-      flex: 1 1 auto;
-      overflow: hidden;
-    }
-
-    .slider__track {
-      display: flex;
-      transition: transform 0.3s ease;
-    }
-
-    .slider__slide {
-      flex: 0 0 33.3333%;
-      padding: 5px;
-    }
-
-    .slider__slide img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-    }
-
-    /* Адаптивность: на смартфоне — 1 изображение */
-    @media (max-width: 600px) {
-      .slider__slide {
-        flex: 0 0 100%;
-      }
-      .slider__arrow {
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
-      }
-    }
-
-    /* Пейджер */
-    .pager {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 15px;
-    }
-
-    .pager__dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 2px solid #4a90d9;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .pager__dot--active {
-      background: #4a90d9;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="slider">
-    <button class="slider__arrow" id="prev" type="button" aria-label="Назад">&#8592;</button>
+  <main class="gallery">
 
-    <div class="slider__viewport">
-      <div class="slider__track" id="track">
-        <div class="slider__slide"><img src="https://picsum.photos/id/1011/400/300" alt="Фото 1"></div>
-        <div class="slider__slide"><img src="https://picsum.photos/id/1012/400/300" alt="Фото 2"></div>
-        <div class="slider__slide"><img src="https://picsum.photos/id/1013/400/300" alt="Фото 3"></div>
-        <div class="slider__slide"><img src="https://picsum.photos/id/1014/400/300" alt="Фото 4"></div>
-        <div class="slider__slide"><img src="https://picsum.photos/id/1015/400/300" alt="Фото 5"></div>
-        <div class="slider__slide"><img src="https://picsum.photos/id/1016/400/300" alt="Фото 6"></div>
-        <div class="slider__slide"><img src="https://picsum.photos/id/1017/400/300" alt="Фото 7"></div>
-        <div class="slider__slide"><img src="https://picsum.photos/id/1018/400/300" alt="Фото 8"></div>
-      </div>
+    <button class="gallery__arrow gallery__arrow--prev" id="prevBtn" type="button" aria-label="Назад">
+      &#8592;
+    </button>
+
+    <div class="gallery__viewport" id="viewport">
+      <ul class="gallery__track" id="track">
+        <li class="gallery__item"><img src="images/img1.jpg" alt="Изображение 1"></li>
+        <li class="gallery__item"><img src="images/img2.jpg" alt="Изображение 2"></li>
+        <li class="gallery__item"><img src="images/img3.jpg" alt="Изображение 3"></li>
+        <li class="gallery__item"><img src="images/img4.jpg" alt="Изображение 4"></li>
+        <li class="gallery__item"><img src="images/img5.jpg" alt="Изображение 5"></li>
+        <li class="gallery__item"><img src="images/img6.jpg" alt="Изображение 6"></li>
+        <li class="gallery__item"><img src="images/img7.jpg" alt="Изображение 7"></li>
+        <li class="gallery__item"><img src="images/img8.jpg" alt="Изображение 8"></li>
+      </ul>
     </div>
 
-    <button class="slider__arrow" id="next" type="button" aria-label="Вперёд">&#8594;</button>
-  </div>
+    <button class="gallery__arrow gallery__arrow--next" id="nextBtn" type="button" aria-label="Вперёд">
+      &#8594;
+    </button>
 
-  <div class="pager" id="pager"></div>
+  </main>
 
+  <div class="pager" id="pager" aria-live="polite"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
